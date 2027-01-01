@@ -71,7 +71,8 @@
     $("f-eksik").textContent = e.length ? "Eksik açı: " + adlar(e) + ". Tamamlarsanız klinik sizden yeniden fotoğraf istemek zorunda kalmaz." : "Bütün açılar tamam.";
     $("f-eksik").classList.toggle("tamam", !e.length);
   }
-  function sec(a, odak) { aci = a; ciz(); if (odak) { var b = kok.querySelector('[data-aci="' + a + '"]'); if (b) b.focus(); } }
+  function sec(a, odak) { aci = a; ciz(); if (odak) { var b = kok.querySelector('[data-aci="' + a + '"]'); if (b) b.focus({ preventScroll: true }); } }
+  function goster() { var v = $("f-vizor"); if (v.getBoundingClientRect().top < 0) v.scrollIntoView({ block: "start" }); }
   function sil(a) { if (kare[a]) { URL.revokeObjectURL(kare[a].url); delete kare[a]; } }
 
   function isikOlc(c) {
@@ -101,10 +102,10 @@
       ciz();
     } catch (x) { $("f-durum").textContent = "Bu dosya açılamadı. JPG ya da PNG bir fotoğraf deneyin."; }
   });
-  $("f-serit").addEventListener("click", function (e) { var b = e.target.closest("[data-aci]"); if (b) { $("f-durum").textContent = ""; sec(b.dataset.aci, true); } });
+  $("f-serit").addEventListener("click", function (e) { var b = e.target.closest("[data-aci]"); if (b) { $("f-durum").textContent = ""; sec(b.dataset.aci, true); goster(); } });
   $("f-sonraki").addEventListener("click", function () {
     var l = KONU[konu].acilar, i = l.indexOf(aci), n = l.slice(i + 1).concat(l.slice(0, i)), e = n.filter(function (a) { return !kare[a]; });
-    $("f-durum").textContent = ""; sec(e[0] || n[0]);
+    $("f-durum").textContent = ""; sec(e[0] || n[0]);  goster();
   });
   $("f-sil").addEventListener("click", function () { sil(aci); ciz(); $("f-durum").textContent = ACI[aci].ad + " karesi silindi."; $("f-dosya").focus(); });
   $("f-hepsi").addEventListener("click", function () { sira++; Object.keys(kare).forEach(sil); $("f-onay").checked = false; sec(KONU[konu].acilar[0]); $("f-durum").textContent = "Bütün kareler bu sayfadan silindi."; $("f-dosya").focus(); });

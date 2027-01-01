@@ -8,7 +8,7 @@ window.AYAR = {
   instagram: "https://www.instagram.com/naturelhairturkey/",
   yolTarifi: "https://www.google.com/maps/dir/?api=1&destination=39.9208026,32.8264259",
   googleYorum: "https://maps.app.goo.gl/sF5XMpjRKZ9dh41j9",
-  harita: "https://www.google.com/maps?q=39.9208026,32.8264259&z=16&hl=tr&output=embed",
+  harita: "https://www.google.com/maps?q=Sa%C3%A7+Ekimi+Naturel+Hair,+A%C5%9Fkabat+Cd.+No:42,+%C3%87ankaya&ll=39.9208026,32.8264259&z=17&hl=tr&output=embed",
   adres: "Yukarı Bahçelievler Mah., Aşkabat Cd. No:42, 06490 Çankaya, Ankara",
 
   // 0 Pazar … 6 Cumartesi. Kaynak: Google Haritalar, 2027-01-01. null = kapalı
